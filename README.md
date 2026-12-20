@@ -11,7 +11,8 @@ PO → Arquiteto → (UX/UI) → Desenvolvedor → Revisor → QA → PO → (De
 |---|---|---|
 | PO e coordenador | a conversa principal | o seu |
 | Arquiteto, Revisor | subagentes | Opus |
-| UX/UI, Desenvolvedor, QA, DevOps | subagentes | Haiku |
+| UX/UI, DevOps | subagentes | Haiku |
+| Desenvolvedor, QA | subagentes | Haiku; Sonnet se o PO julgar a tarefa complexa |
 
 ## Instalar
 

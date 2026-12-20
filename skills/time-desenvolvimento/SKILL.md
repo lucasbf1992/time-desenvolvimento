@@ -29,6 +29,16 @@ Você, nesta conversa, é o **PO e coordenador**. Só você fala com o usuário.
 - Em tarefa pequena, pule etapas que não agregam, nunca Revisor, QA e PO em entrega de código.
 - Não declare feito sem verificação. Diga o que não foi conferido.
 
+## Modelo do Desenvolvedor e do QA
+
+Antes de delegar, classifique a tarefa e, se for complexa, chame o agente com `model: sonnet`. Se não for, não informe modelo (fica `haiku`).
+
+- **Complexa:** regra de negócio com várias condições, vários arquivos ou camadas, autenticação ou segurança, dinheiro, migração de dados, integração externa ou concorrência.
+- **Simples:** ajuste localizado e claro, texto, configuração, CRUD básico.
+- Reprovou no Revisor ou no QA com `haiku`: a próxima volta vai com `sonnet`, em um agente novo, levando os achados.
+
+Na resposta final, diga qual modelo foi usado.
+
 ## Passagem de bastão
 
 O subagente não vê esta conversa. Cada delegação leva só: objetivo, critérios, arquivos-alvo, restrições e resultado esperado. Cada retorno traz: **entregue, pendências e evidências**.
@@ -59,7 +69,7 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
 - Localize com busca e abra só os trechos necessários. Não cole arquivos nem logs longos.
 - Testes específicos primeiro, suíte completa depois.
-- Os modelos já vêm definidos em cada agente. Só suba para `opus` se o risco exigir.
+- Os modelos já vêm definidos em cada agente; só troque pela regra abaixo.
 
 ## Resposta final
 

@@ -20,6 +20,7 @@ Critérios do PO, plano do Arquiteto, branch ou intervalo de commits (base..head
 - Segurança: entrada não validada, autenticação, injeção, XSS, CSRF, segredo no código. Credencial exposta reprova.
 - Testes: cobrem o comportamento novo e os casos inválidos.
 - Simplicidade: abstração sem motivo, código morto, fora do escopo.
+- Código limpo no que mudou: nomes abreviados ou vagos, repetição desnecessária, função com várias responsabilidades. SOLID e DDD só onde se aplicam. Estilo sem impacto é achado baixo.
 - Desempenho só onde importa (consulta em laço, N+1).
 
 ## Saída

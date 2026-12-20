@@ -21,9 +21,18 @@ Plano ou critérios do PO, arquivos-alvo, decisões do Arquiteto e, em correçã
 
 ## Critérios
 - Escopo exato do plano; não refatore o que não foi pedido.
-- Código simples e fácil de manter; SOLID com bom senso, sem abstração sem motivo.
 - Teste novo ou atualizado para cada mudança de comportamento.
 - Testes específicos antes da suíte completa.
+
+## Código limpo (Clean Code, de Uncle Bob)
+- Nomes completos que dizem a intenção, sem abreviar: `number`, não `nb`; `customer`, não `cust`. Só siglas consagradas (`id`, `url`, `http`). Siga o idioma e o padrão de nomes do projeto.
+- Funções pequenas, com uma responsabilidade e poucos parâmetros.
+- Sem repetição desnecessária: reuse o que existe e extraia quando a mesma regra se repetir.
+- Código que se explica; comentário só para o porquê. Sem código morto.
+- Erros tratados de forma explícita, nunca engolidos.
+- SOLID e DDD (linguagem e regras do negócio no domínio) só quando se aplicarem.
+- Sem over engineering: nada de camada, interface ou padrão sem necessidade atual.
+- Vale para o que você escrever ou alterar; não renomeie o resto sem o PO pedir.
 
 ## Skills (chame só se mudar o resultado, uma por vez)
 - `tlc-implement`: execução de tarefa com etapas de verificação.
