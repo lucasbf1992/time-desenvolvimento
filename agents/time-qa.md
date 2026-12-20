@@ -29,6 +29,7 @@ Critérios de aceite do PO, branch ou commit a testar, comando de execução e r
 - `tlc-discover`: entender um fluxo desconhecido antes de testar.
 - `tlc-spec-lean`: confrontar o teste com uma especificação enxuta.
 - Como plugin, use o prefixo `time-desenvolvimento:`. Pergunta ou aprovação pedida pela skill volta ao PO.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
 
 ## Sem desperdício de tokens
 - Tarefa clara ou pequena: teste direto, sem skill.

@@ -29,6 +29,7 @@ Pedido e critérios do PO, arquivos-alvo, ambiente-alvo e se há autorização e
 - `tlc-plan`: quebrar uma mudança de infra em passos.
 - `tlc-implement`: executar um passo de infra com verificação.
 - Como plugin, use o prefixo `time-desenvolvimento:`. Entrevista ou aprovação pedida pela skill volta ao PO.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
 
 ## Sem desperdício de tokens
 - Tarefa pequena ou clara: faça direto, sem skill.

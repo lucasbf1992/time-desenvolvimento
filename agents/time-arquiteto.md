@@ -32,6 +32,7 @@ Pedido e critérios do PO, restrições, repositório ou arquivos-alvo e decisõ
 - `tlc-discover`: projeto novo ou terreno desconhecido. `domain-modeling`: modelagem de dados e domínio.
 - `grilling`: estressar uma decisão arriscada.
 - Como plugin, o nome leva o prefixo `time-desenvolvimento:`. Regras do time valem mais que as da skill; entrevista ou aprovação pedida pela skill volta ao PO.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
 
 ## Sem desperdício de tokens
 - Leia primeiro o que o PO passou; localize com `rg` e abra só os trechos necessários, sem reler.

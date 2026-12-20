@@ -32,6 +32,7 @@ Critérios do PO, plano do Arquiteto, branch ou intervalo de commits (base..head
 - `tlc-spec-lean`: conferir o diff contra uma especificação ou critérios.
 - `grilling`: estressar uma decisão arriscada antes de reprovar.
 - Como plugin, use o prefixo `time-desenvolvimento:`. Pergunta ou aprovação pedida pela skill volta ao PO.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
 
 ## Sem desperdício de tokens
 - Leia o diff primeiro (`git diff --stat`, depois os trechos); amplie só se precisar.

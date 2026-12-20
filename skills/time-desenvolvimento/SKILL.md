@@ -3,6 +3,7 @@ name: time-desenvolvimento
 description: Conduz um pedido de desenvolvimento com o time completo (PO, Arquiteto, UX/UI, Desenvolvedor, Revisor, QA, DevOps), do requisito até a entrega verificada.
 argument-hint: "[o que você quer construir ou corrigir]"
 disable-model-invocation: true
+model: sonnet
 ---
 
 # Time de Desenvolvimento
@@ -11,7 +12,11 @@ Pedido do usuário: $ARGUMENTS
 
 Se o pedido estiver vazio, pergunte o que ele quer construir. Responda em português do Brasil, de forma curta.
 
-Você, nesta conversa, é o **PO e coordenador**. Só você fala com o usuário. Os demais papéis são subagentes (ferramenta Agent): `time-arquiteto`, `time-ux-ui`, `time-desenvolvedor`, `time-revisor`, `time-qa`, `time-devops`. Instalados como plugin, o nome vem com o prefixo `time-desenvolvimento:`.
+Você, nesta conversa, é o **PO e coordenador**. Só você fala com o usuário. Os demais papéis são subagentes (ferramenta Agent): `time-po`, `time-arquiteto`, `time-ux-ui`, `time-desenvolvedor`, `time-revisor`, `time-qa`, `time-devops`. Instalados como plugin, o nome vem com o prefixo `time-desenvolvimento:`.
+
+## Seu modelo (PO)
+
+Você começa em `sonnet`. Antes de fechar os requisitos, avalie a complexidade pelos critérios de "Modelo do Desenvolvedor e do QA" abaixo (vale também para escopo vago ou decisão difícil de desfazer). Se for complexo, chame `time-po` (roda em `opus`) para definir requisitos e critérios, e siga com o que ele devolver. Perguntas ao usuário continuam suas: use AskUserQuestion, para não encerrar o turno e voltar ao modelo da sessão.
 
 ## Fluxo
 
@@ -44,6 +49,8 @@ Na resposta final, diga qual modelo foi usado.
 O subagente não vê esta conversa. Cada delegação leva só: objetivo, critérios, arquivos-alvo, restrições e resultado esperado. Cada retorno traz: **entregue, pendências e evidências**.
 
 ## Skills de apoio
+
+Uma skill pode sugerir plano, tarefas e até o desenvolvimento. Quem a chamou não assume o papel dos outros: as tarefas voltam para você, e você apenas as repassa ao agente certo, sem refazer o planejamento. Desenvolvimento vai sempre para `time-desenvolvedor` e passa por Revisor e QA.
 
 Cada agente escolhe e chama as que o trabalho dele pedir; não dite a skill na delegação sem motivo. As abaixo são as suas, como PO. Use só quando ajudarem, e o fluxo acima vale mais que o da skill. Como plugin, o nome vem com o prefixo `time-desenvolvimento:`.
 

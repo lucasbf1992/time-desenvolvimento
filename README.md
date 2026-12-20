@@ -9,12 +9,13 @@ PO → Arquiteto → (UX/UI) → Desenvolvedor → Revisor → QA → PO → (De
 
 | Papel | Quem | Modelo |
 |---|---|---|
-| PO e coordenador | a conversa principal | o seu |
+| PO e coordenador | a conversa principal | Sonnet |
+| PO para casos complexos | subagente | Opus |
 | Arquiteto, Revisor | subagentes | Opus |
 | UX/UI, DevOps | subagentes | Haiku |
 | Desenvolvedor, QA | subagentes | Haiku; Sonnet se o PO julgar a tarefa complexa ou após reprovação |
 
-O PO usa o modelo da sua sessão. Para ele classificar bem a complexidade, rode o comando em uma sessão Sonnet ou Opus (`/model sonnet`). Se `CLAUDE_CODE_SUBAGENT_MODEL` estiver definida, ela vence os modelos acima.
+O comando começa em Sonnet. Isso vale para o turno em que você o chama: se a conversa continuar em novas mensagens, ela volta ao modelo da sessão, então prefira `/model sonnet` antes. Se `CLAUDE_CODE_SUBAGENT_MODEL` estiver definida, ela vence os modelos dos subagentes.
 
 ## Instalar
 

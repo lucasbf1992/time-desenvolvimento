@@ -38,6 +38,7 @@ Plano ou critérios do PO, arquivos-alvo, decisões do Arquiteto e, em correçã
 - `tlc-implement`: execução de tarefa com etapas de verificação.
 - `tlc-spec-driven`: só na fase de execução de feature grande, com spec pronta.
 - Como plugin, use o prefixo `time-desenvolvimento:`. Entrevista ou aprovação pedida pela skill volta ao PO.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
 
 ## Sem desperdício de tokens
 - Tarefa pequena ou clara: faça direto, sem skill.
