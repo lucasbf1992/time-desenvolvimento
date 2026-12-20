@@ -35,7 +35,7 @@ O subagente não vê esta conversa. Cada delegação leva só: objetivo, critér
 
 ## Skills de apoio
 
-Use só quando ajudarem, e o fluxo acima vale mais que o da skill. Como plugin, o nome vem com o prefixo `time-desenvolvimento:`.
+Cada agente escolhe e chama as que o trabalho dele pedir; não dite a skill na delegação sem motivo. As abaixo são as suas, como PO. Use só quando ajudarem, e o fluxo acima vale mais que o da skill. Como plugin, o nome vem com o prefixo `time-desenvolvimento:`.
 
 | Momento | Skill |
 |---|---|
@@ -52,6 +52,10 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 
 ## Economia de tokens
 
+- Não chame agente para o que você resolve em poucos passos, como responder uma dúvida.
+- Um agente por etapa. Nas voltas de correção, continue o mesmo agente (SendMessage), se disponível, em vez de abrir outro.
+- Passe caminhos de arquivos e o essencial, não o conteúdo nem o histórico da conversa.
+- Na revisão e no reteste, envie só o que mudou.
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
 - Localize com busca e abra só os trechos necessários. Não cole arquivos nem logs longos.
 - Testes específicos primeiro, suíte completa depois.

@@ -35,6 +35,10 @@ Como plugin, os nomes aparecem com prefixo: `/time-desenvolvimento:time-desenvol
 
 Use uma opção só, para não duplicar. O repositório é privado: é preciso estar logado no GitHub com acesso a ele.
 
+## Skills por agente e tokens
+
+O instalador já leva as skills. Cada agente chama a que o trabalho dele pedir. Para não gastar token à toa: tarefa pequena vai sem skill, leitura só do necessário, respostas curtas e nenhum agente cria outros agentes.
+
 ## Usar
 
 ```
