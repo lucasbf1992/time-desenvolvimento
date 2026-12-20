@@ -1,0 +1,8 @@
+{
+  "name": "time-desenvolvimento",
+  "description": "Marketplace do Time de Desenvolvimento",
+  "owner": { "name": "lucasbf1992" },
+  "plugins": [
+    { "name": "time-desenvolvimento", "source": "./", "description": "Time de software por /time-desenvolvimento" }
+  ]
+}

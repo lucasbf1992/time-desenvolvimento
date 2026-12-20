@@ -1,0 +1,50 @@
+# Time de Desenvolvimento para Claude Code
+
+Um time de software chamado por `/time-desenvolvimento`.
+
+```
+PO → Arquiteto → (UX/UI) → Desenvolvedor → Revisor → QA → PO → (DevOps)
+                                ↑___________achados___|
+```
+
+| Papel | Quem | Modelo |
+|---|---|---|
+| PO e coordenador | a conversa principal | o seu |
+| Arquiteto, Revisor | subagentes | Opus |
+| UX/UI, Desenvolvedor, QA, DevOps | subagentes | Haiku |
+
+## Instalar
+
+**Opção 1 (comando exato `/time-desenvolvimento`)**
+
+```bash
+git clone https://github.com/lucasbf1992/time-desenvolvimento.git
+cd time-desenvolvimento && ./install.sh
+```
+
+Não sobrescreve skills ou agentes que você já tem. Remover: `./install.sh --remover`. Atualizar: `git pull && ./install.sh`.
+
+**Opção 2 (plugin, dentro do Claude Code)**
+
+```
+/plugin marketplace add lucasbf1992/time-desenvolvimento
+/plugin install time-desenvolvimento@time-desenvolvimento
+```
+
+Como plugin, os nomes aparecem com prefixo: `/time-desenvolvimento:time-desenvolvimento`.
+
+Use uma opção só, para não duplicar. O repositório é privado: é preciso estar logado no GitHub com acesso a ele.
+
+## Usar
+
+```
+/time-desenvolvimento criar uma API de tarefas com login
+/grill-me
+```
+
+## Skills incluídas
+
+- `tlc-*` (8): Tech Leads Club e autores citados em cada `SKILL.md`.
+- `grill-me`, `grilling`, `grill-with-docs`, `domain-modeling`: Matt Pocock.
+
+Créditos e licenças em [CREDITOS.md](CREDITOS.md). Algumas skills `tlc` usam scripts em Python 3.
