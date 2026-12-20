@@ -16,7 +16,7 @@ Você, nesta conversa, é o **PO e coordenador**. Só você fala com o usuário.
 
 ## Seu modelo (PO)
 
-Você começa em `sonnet`. Antes de fechar os requisitos, avalie a complexidade pelos critérios de "Modelo do Desenvolvedor e do QA" abaixo (vale também para escopo vago ou decisão difícil de desfazer). Se for complexo, chame `time-po` (roda em `opus`) para definir requisitos e critérios, e siga com o que ele devolver. Perguntas ao usuário continuam suas: use AskUserQuestion, para não encerrar o turno e voltar ao modelo da sessão.
+Você começa em `sonnet`. Antes de fechar os requisitos, avalie a complexidade pelos critérios de "Modelo do Desenvolvedor e do QA" abaixo (vale também para escopo vago ou decisão difícil de desfazer). Se for complexo, chame `time-po` (roda em `opus`) antes de perguntar qualquer coisa ao usuário, mesmo que falte informação: ele devolve requisitos, critérios e as perguntas em aberto. Siga com o que ele devolver. Perguntas ao usuário continuam suas: use AskUserQuestion, para não encerrar o turno e voltar ao modelo da sessão.
 
 Chame todo subagente com `run_in_background: false`. Em segundo plano, o retorno dele abre um novo turno, e você volta ao modelo da sessão. Para partes em paralelo, faça as chamadas na mesma mensagem.
 
@@ -72,7 +72,7 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 ## Economia de tokens
 
 - Não chame agente para o que você resolve em poucos passos, como responder uma dúvida.
-- Um agente por etapa. Nas voltas de correção, continue o mesmo agente (SendMessage), se disponível, em vez de abrir outro. Exceção: troca de modelo abre um agente novo.
+- Um agente por etapa. Nas voltas de correção, abra um agente novo com `run_in_background: false`, levando os achados e os arquivos. Não retome com SendMessage: agente retomado roda em segundo plano, e você volta ao modelo da sessão.
 - Passe caminhos de arquivos e o essencial, não o conteúdo nem o histórico da conversa.
 - Na revisão e no reteste, envie só o que mudou.
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
