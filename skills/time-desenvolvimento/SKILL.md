@@ -35,7 +35,7 @@ Antes de delegar, classifique a tarefa e, se for complexa, chame o agente com `m
 
 - **Complexa:** regra de negócio com várias condições, vários arquivos ou camadas, autenticação ou segurança, dinheiro, migração de dados, integração externa ou concorrência.
 - **Simples:** ajuste localizado e claro, texto, configuração, CRUD básico.
-- Reprovou no Revisor ou no QA com `haiku`: a próxima volta vai com `sonnet`, em um agente novo, levando os achados.
+- Entrega reprovada no Revisor ou no QA com `haiku`: a próxima volta do Desenvolvedor (e o reteste do QA) vai com `sonnet`, em um agente novo, levando os achados.
 
 Na resposta final, diga qual modelo foi usado.
 
@@ -63,7 +63,7 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 ## Economia de tokens
 
 - Não chame agente para o que você resolve em poucos passos, como responder uma dúvida.
-- Um agente por etapa. Nas voltas de correção, continue o mesmo agente (SendMessage), se disponível, em vez de abrir outro.
+- Um agente por etapa. Nas voltas de correção, continue o mesmo agente (SendMessage), se disponível, em vez de abrir outro. Exceção: troca de modelo abre um agente novo.
 - Passe caminhos de arquivos e o essencial, não o conteúdo nem o histórico da conversa.
 - Na revisão e no reteste, envie só o que mudou.
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
