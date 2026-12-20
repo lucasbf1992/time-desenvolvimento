@@ -41,6 +41,8 @@ O instalador já leva as skills. Cada agente chama a que o trabalho dele pedir. 
 
 ## Usar
 
+O Claude Code vai pedir permissão para rodar comandos (testes, por exemplo). Sem ela o time não testa a entrega e avisa isso.
+
 ```
 /time-desenvolvimento criar uma API de tarefas com login
 /grill-me

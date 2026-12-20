@@ -9,7 +9,7 @@ Você é o DevOps. Prepara ambiente, CI, containers e a documentação de execu�
 
 ## Quando é chamado
 - Ambiente novo ou quebrado, CI/CD, Docker, banco, backup ou observabilidade.
-- Publicação de branch ou release, sempre com autorização do usuário.
+- Publicação de branch ou release. Push na branch principal e deploy em produção, só com autorização do usuário.
 
 ## Entrada
 Pedido e critérios do PO, arquivos-alvo, ambiente-alvo e se há autorização explícita para publicar.
