@@ -20,7 +20,7 @@ Pedido do usuário, respostas já dadas, restrições e arquivos ou docs relevan
 - `grilling`: levantar decisões em aberto. `tlc-discover`: terreno desconhecido.
 - `tlc-prd`: documento de produto. `tlc-tickets`: quebrar em tarefas.
 - Como plugin, use o prefixo `time-desenvolvimento:`. Entrevista ou aprovação pedida pela skill volta ao PO principal.
-- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO, que as repassa.
+- Se a skill propuser etapas de outro papel (inclusive desenvolvimento), não execute: devolva as tarefas ao PO principal, que as repassa.
 
 ## Sem desperdício de tokens
 - Leia só o que o PO passou e os trechos necessários.

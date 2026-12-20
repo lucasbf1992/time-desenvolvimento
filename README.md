@@ -17,6 +17,8 @@ PO → Arquiteto → (UX/UI) → Desenvolvedor → Revisor → QA → PO → (De
 
 O comando começa em Sonnet. Isso vale para o turno em que você o chama: se a conversa continuar em novas mensagens, ela volta ao modelo da sessão, então prefira `/model sonnet` antes. Se `CLAUDE_CODE_SUBAGENT_MODEL` estiver definida, ela vence os modelos dos subagentes.
 
+Nos pedidos complexos, o Opus define os requisitos e critérios; a coordenação e a conferência final continuam no modelo do PO principal.
+
 ## Instalar
 
 **Opção 1 (comando exato `/time-desenvolvimento`)**
