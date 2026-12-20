@@ -22,7 +22,7 @@ git clone https://github.com/lucasbf1992/time-desenvolvimento.git
 cd time-desenvolvimento && ./install.sh
 ```
 
-Não sobrescreve skills ou agentes que você já tem. Remover: `./install.sh --remover`. Atualizar: `git pull && ./install.sh`.
+Não sobrescreve skills ou agentes que você já tem. Já o que ele instalou é substituído ao atualizar e apagado ao remover: se quiser editar, copie com outro nome. As descrições das skills instaladas entram em toda sessão do Claude Code (cerca de 5,5 KB). Remover: `./install.sh --remover`. Atualizar: `git pull && ./install.sh`.
 
 **Opção 2 (plugin, dentro do Claude Code)**
 

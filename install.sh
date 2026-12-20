@@ -9,7 +9,10 @@ LISTA="$DESTINO/time-desenvolvimento.instalado"
 if [ "${1:-}" = "--remover" ]; then
   [ -f "$LISTA" ] || { echo "Nada instalado por este script."; exit 0; }
   while IFS= read -r item; do
-    case "$item" in skills/?*|agents/?*) rm -rf -- "$DESTINO/$item" ;; esac
+    case "$item" in
+      *..*|skills/*/*|agents/*/*) echo "ignorado (caminho inválido): $item" ;;
+      skills/?*|agents/?*) rm -rf -- "$DESTINO/$item" ;;
+    esac
   done < "$LISTA"
   rm -f -- "$LISTA"
   echo "Removido."
