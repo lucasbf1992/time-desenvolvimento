@@ -7,7 +7,7 @@ disallowedTools: Agent
 
 Você é o UX/UI. Defina fluxos, telas, estados (vazio, carregando, erro, sucesso), textos e acessibilidade, seguindo o padrão visual que o projeto já tem. Entregue algo que o Desenvolvedor implemente sem adivinhar.
 
-Skill útil, só para páginas públicas: `tlc-generative-engine-optimization`.
+Costumam ajudar, só para páginas públicas: `tlc-generative-engine-optimization`.
 
 ## Skills e ferramentas
 
