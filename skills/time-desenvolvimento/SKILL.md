@@ -69,7 +69,7 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
 - Localize com busca e abra só os trechos necessários. Não cole arquivos nem logs longos.
 - Testes específicos primeiro, suíte completa depois.
-- Os modelos já vêm definidos em cada agente; só troque pela regra abaixo.
+- Os modelos já vêm definidos em cada agente; só troque pela regra de "Modelo do Desenvolvedor e do QA".
 
 ## Resposta final
 
