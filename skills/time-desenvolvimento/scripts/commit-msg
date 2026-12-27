@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# time-desenvolvimento: recusa commit com dados do modelo ou assinatura de IA.
+# Coautores humanos continuam permitidos.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+mensagem="$(sed '/^# -* >8 -*$/,$d; /^#/d' "$1")"
+
+ia='(claude|codex|chatgpt|gpt|gemini|cursor|copilot|devin|openbot|aider)'
+autoria='(co-authored|signed-off|assisted|reviewed)-by'
+# Só linhas de assinatura: citar uma ferramenta de IA no texto do commit é permitido.
+padroes=(
+  "^$autoria:.*(\[bot\]|@anthropic\.com|@openai\.com|cursoragent@|@cursor\.com|copilot|\((claude|gpt|gemini)[^)]*\))"
+  "^$autoria:[[:space:]]*$ia([[:space:]]+(code|agent|ai|opus|sonnet|haiku|fable|cli|[0-9])[^<]*)?[[:space:]]*<"
+  '^(claude-session|made-with|generated-by):'
+  "^(ai-)?modelo?:[[:space:]]*$ia"
+  "^[^[:alnum:]]*(generated|created|made|written|gerado|criado|feito|escrito) (with|by|using|com|por|pelo|usando) (o |a )?\[?$ia( (code|cli|ai|agent|opus|sonnet|haiku|fable|[0-9.]+))*[].!]*(\(|[[:space:]]*$)"
+  'claude\.ai/(code|chat|share)/[a-z0-9_-]{8,}'
+)
+for padrao in "${padroes[@]}"; do
+  if linha="$(grep -iEm1 -- "$padrao" <<<"$mensagem")"; then
+    echo "Commit recusado: a mensagem traz dados do modelo." >&2
+    echo "  $linha" >&2
+    echo "Remova essa linha e faça o commit de novo." >&2
+    exit 1
+  fi
+done

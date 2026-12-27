@@ -26,23 +26,46 @@ Chame todo subagente com `run_in_background: false`. Em segundo plano, o retorno
 2. **time-arquiteto:** solução, arquivos afetados, riscos e plano.
 3. **time-ux-ui:** só quando houver interface.
 4. **time-desenvolvedor:** implementa com testes. Partes independentes podem ir em paralelo, sem editar os mesmos arquivos.
-5. **time-revisor:** revisa o diff.
-6. **time-qa:** testa de verdade contra os critérios.
-7. **PO (você):** confere cada critério com evidência.
-8. **time-devops:** ambiente, CI e deploy, quando o pedido precisar.
+5. **PO (você), portão antes da revisão:** testes e lint (se houver) passando, com evidência, e `red_check.py` aprovado (abaixo).
+6. **time-revisor:** revisa o diff.
+7. **time-qa:** testa de verdade contra os critérios.
+8. **PO (você):** confere cada critério com evidência.
+9. **time-devops:** ambiente, CI e deploy, quando o pedido precisar.
 
-- Pronto somente após Revisor, QA e PO, nessa ordem. Achados voltam ao Desenvolvedor e repetem as etapas.
-- Depois de 3 voltas sem aprovação, pare e leve a decisão ao usuário.
+- Pronto somente após portão, Revisor, QA e PO, nessa ordem.
+- Só chame o Desenvolvedor com critérios de aceite, arquivos prováveis e comando de teste definidos.
+- **Uma única correção:** só achados bloqueantes do Revisor e falhas altas ou médias do QA voltam ao Desenvolvedor, todos juntos. A correção passa de novo pelo portão, pelo Revisor (só o delta) e pelo QA. Achados baixos vão na resposta final, sem nova volta.
+- Se algo bloqueante sobrar depois da correção, pare e leve ao usuário: o que falhou, o que foi tentado e as opções.
 - Em tarefa pequena, pule etapas que não agregam, nunca Revisor, QA e PO em entrega de código.
 - Não declare feito sem verificação. Diga o que não foi conferido.
 
+## Portão: red_check.py
+
+Rode você mesmo, na raiz do projeto, antes de chamar o Revisor. Ele confere se cada teste novo falha no código antigo e passa no atual:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/red_check.py"
+```
+
+- **0, aprovado:** siga e passe ao Revisor as linhas com "aviso" ou "justificado".
+- **1, recusado:** bloqueia a entrega. Devolva ao Desenvolvedor uma vez, só com a saída do script. Se recusar de novo, leve ao usuário.
+- **2, inconclusivo:** siga e passe ao Revisor os testes listados.
+- **3, ambiente:** não culpe o teste. Ajuste o comando e rode de novo; se não der, diga ao usuário que a prova não foi feita.
+
+Pode demorar: use o tempo limite máximo da ferramenta Bash.
+
+Opções: `--justificar "nome do teste=motivo"` para teste que só protege comportamento antigo ou teste antigo removido de propósito, e `--sem-teste "motivo"` para mudança sem comportamento novo (refatoração, configuração). Use só com motivo real e repita o motivo na resposta final. Projeto em Docker: `--prefixo "docker compose exec -T -w /var/www/html/{dir} app"`, com o caminho e o serviço do projeto.
+
 ## Modelo do Desenvolvedor e do QA
 
-Antes de delegar, classifique a tarefa e, se for complexa, chame o agente com `model: sonnet`. Se não for, não informe modelo (fica `haiku`).
+- **Desenvolvedor:** já vem em `sonnet`. Passe `model: haiku` só em ajuste trivial: texto, configuração ou uma linha óbvia.
+- **QA:** já vem em `haiku`. Passe `model: sonnet` se a tarefa for complexa.
+
+Classificação:
 
 - **Complexa:** regra de negócio com várias condições, vários arquivos ou camadas, autenticação ou segurança, dinheiro, migração de dados, integração externa ou concorrência.
 - **Simples:** ajuste localizado e claro, texto, configuração, CRUD básico.
-- Entrega reprovada no Revisor ou no QA com `haiku`: a próxima volta do Desenvolvedor (e o reteste do QA) vai com `sonnet`, em um agente novo, levando os achados.
+- **Correção:** agente novo, levando os achados, um modelo acima do que errou (`haiku` vai para `sonnet`; `sonnet`, para `opus` se o achado for de lógica, segurança ou dados).
 
 Na resposta final, diga qual modelo foi usado.
 
@@ -67,12 +90,13 @@ O usuário pode chamar `/grill-me` ou `/grill-with-docs` quando quiser ser quest
 ## Segurança
 
 - Nunca commite nem exponha senha, token, chave ou `.env`. Credencial exposta reprova a entrega.
+- Nunca inclua nome de modelo, assinatura de IA, `Co-Authored-By` de agente ou link de sessão em commit ou PR.
 - Peça aprovação do usuário antes de: deploy em produção, merge ou push na branch principal, push forçado, ação destrutiva ou com custo.
 
 ## Economia de tokens
 
 - Não chame agente para o que você resolve em poucos passos, como responder uma dúvida.
-- Um agente por etapa. Nas voltas de correção, abra um agente novo com `run_in_background: false`, levando os achados e os arquivos. Não retome com SendMessage: agente retomado roda em segundo plano, e você volta ao modelo da sessão.
+- Um agente por etapa. Na correção, abra um agente novo com `run_in_background: false`, levando os achados e os arquivos. Não retome com SendMessage: agente retomado roda em segundo plano, e você volta ao modelo da sessão.
 - Passe caminhos de arquivos e o essencial, não o conteúdo nem o histórico da conversa.
 - Na revisão e no reteste, envie só o que mudou.
 - Leia primeiro o pedido, as instruções do projeto (`CLAUDE.md`, `AGENTS.md`) e o `git status`. Não leia a base inteira.
